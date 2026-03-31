@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y-PRO</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f7f9fc;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 20px;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 22px;
+  color: #4f46e5;
+}
+
+.menu-btn {
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* MENU */
+.menu {
+  position: fixed;
+  top: 0;
+  right: -260px;
+  width: 260px;
+  height: 100%;
+  background: white;
+  box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  padding: 20px;
+  z-index: 100;
+}
+
+.menu.active {
+  right: 0;
+}
+
+.menu div {
+  margin: 15px 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 20px;
+}
+
+.badge {
+  display: inline-block;
+  background: #eef2ff;
+  color: #4f46e5;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: 22px;
+  margin: 10px 0;
+}
+
+.hero p {
+  color: gray;
+  font-size: 13px;
+}
+
+/* SEARCH */
+.search {
+  display: block;
+  width: 85%;
+  max-width: 400px;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* OFFER */
+.offer {
+  width: 90%;
+  margin: 15px auto;
+  background: linear-gradient(45deg,#ff6a00,#ee0979);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  border-radius: 12px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.05);}
+  100% {transform: scale(1);}
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  padding: 20px;
+}
+
+/* CARD */
+.card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.card img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+}
+
+.card p {
+  text-align: center;
+  padding: 10px;
+  font-weight: 600;
+}
+
+/* TABLET */
+@media (min-width: 600px) {
+  .hero h1 { font-size: 28px; }
+  .search { width: 60%; }
+  .grid { grid-template-columns: repeat(3,1fr); }
+}
+
+/* LAPTOP */
+@media (min-width: 1024px) {
+  .hero h1 { font-size: 34px; }
+  .hero p { font-size: 16px; }
+
+  .search { width: 40%; }
+  .offer { width: 50%; }
+
+  .grid {
+    grid-template-columns: repeat(4,1fr);
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .card img { height: 140px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="logo">Y-PRO</div>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+
+<div class="menu" id="menu">
+  <div>About</div>
+  <div>Login</div>
+  <div>Customer Service</div>
+  <div>Settings</div>
+  <div>SOS</div>
+</div>
+
+<div class="hero">
+  <div class="badge">⭐ Our Services</div>
+  <h1>Book trusted home services</h1>
+  <p>From daily help to deep cleaning,<br>we’ve got you covered</p>
+</div>
+
+<input class="search" placeholder="Search services...">
+
+<div class="offer">🔥 Flat 50% OFF — Limited Time</div>
+
+<div class="grid">
+
+  <div class="card" onclick="goPage()">
+    <img src="https://i.ibb.co/6737KzjY/electrician.png">
+    <p>Electrician</p>
+  </div>
+
+  <div class="card" onclick="goPage()">
+    <img src="https://i.ibb.co/4RVxYm8f/plumber.png">
+    <p>Plumber</p>
+  </div>
+
+  <div class="card" onclick="goPage()">
+    <img src="https://i.ibb.co/xthMDWdt/babysitter.png">
+    <p>Babysitter</p>
+  </div>
+
+  <div class="card" onclick="goPage()">
+    <img src="https://i.ibb.co/tP2vhQvH/cleaning.png">
+    <p>Cleaning</p>
+  </div>
+
+  <div class="card" onclick="goPage()">
+    <img src="https://i.ibb.co/N2YJf492/housemaid.png">
+    <p>Housemaid</p>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/300">
+    <p>More</p>
+  </div>
+
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("menu").classList.toggle("active");
+}
+
+function goPage(){
+  window.location.href = "service.html";
+}
+</script>
+
+</body>
+</html>
